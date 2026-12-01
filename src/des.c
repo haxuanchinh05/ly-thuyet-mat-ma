@@ -207,11 +207,7 @@ uint64_t des_encrypt_trace(uint64_t plaintext, uint64_t key, FILE *out) {
     fprintf(out, "Cipher b0..b63  : "); print_bits(out, ciphertext, 64, 8); fprintf(out, "\n");
     return ciphertext;
 }
-
-/* =========================================================================
- * PHAN BO SUNG: GIAI MA (K16..K1) & CHE DO CBC CHO CHUOI CHIEU DAI BAT KY
- * ========================================================================= */
-
+//PHAN BO SUNG: GIAI MA va CHE DO CBC CHO CHUOI CHIEU DAI BAT KY
 static uint64_t bytes_to_u64(const uint8_t b[8]) {
     uint64_t v = 0;
     for (int i = 0; i < 8; i++) v = (v << 8) | (uint64_t)b[i];
