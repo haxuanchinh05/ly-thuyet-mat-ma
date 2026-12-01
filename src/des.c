@@ -109,6 +109,7 @@ static uint32_t rotl28(uint32_t val, int shift) {
 }
 
 static void print_bits(FILE *out, uint64_t val, int nbits, int group) {
+    if (!out) return;
     for (int i = 0; i < nbits; i++) {
         fprintf(out, "%d", (int)((val >> (nbits - 1 - i)) & 1ULL));
         if (group > 0 && (i + 1) % group == 0 && i != nbits - 1) {
@@ -122,17 +123,21 @@ void des_key_schedule(uint64_t key, uint64_t subkeys[16], FILE *out) {
     uint32_t C = (uint32_t)(pc1 >> 28) & 0x0FFFFFFFU;
     uint32_t D = (uint32_t)pc1 & 0x0FFFFFFFU;
 
-    fprintf(out, "[PC-1] Loai bo 8 bit parity (b7, b15, b23, b31, b39, b47, b55, b63)\n");
-    fprintf(out, "  C0 = %07X (", C); print_bits(out, C, 28, 7); fprintf(out, ")\n");
-    fprintf(out, "  D0 = %07X (", D); print_bits(out, D, 28, 7); fprintf(out, ")\n\n");
+    if (out) {
+        fprintf(out, "[PC-1] Loai bo 8 bit parity (b7, b15, b23, b31, b39, b47, b55, b63)\n");
+        fprintf(out, "  C0 = %07X (", C); print_bits(out, C, 28, 7); fprintf(out, ")\n");
+        fprintf(out, "  D0 = %07X (", D); print_bits(out, D, 28, 7); fprintf(out, ")\n\n");
+    }
 
     for (int r = 0; r < 16; r++) {
         C = rotl28(C, SHIFTS[r]);
         D = rotl28(D, SHIFTS[r]);
         uint64_t cd = ((uint64_t)C << 28) | (uint64_t)D;
         subkeys[r] = permute(cd, PC2_0, 56, 48);
-        fprintf(out, "  Vong %2d (dich %d): C%-2d=%07X | D%-2d=%07X | K%-2d=%012llX\n",
-                r + 1, SHIFTS[r], r + 1, C, r + 1, D, r + 1, (unsigned long long)subkeys[r]);
+        if (out) {
+            fprintf(out, "  Vong %2d (dich %d): C%-2d=%07X | D%-2d=%07X | K%-2d=%012llX\n",
+                    r + 1, SHIFTS[r], r + 1, C, r + 1, D, r + 1, (unsigned long long)subkeys[r]);
+        }
     }
 }
 
@@ -152,12 +157,14 @@ static uint32_t feistel_f(uint32_t R, uint64_t K, FILE *out) {
 
     uint32_t p_out = (uint32_t)permute(s_out, P_0, 32, 32);
 
-    fprintf(out, "  E(R)        = %012llX\n", (unsigned long long)er);
-    fprintf(out, "  E(R) XOR K  = %012llX\n", (unsigned long long)xored);
-    fprintf(out, "  S1..S8      = [%X %X %X %X %X %X %X %X] -> %08X\n",
-            s_nibbles[0], s_nibbles[1], s_nibbles[2], s_nibbles[3],
-            s_nibbles[4], s_nibbles[5], s_nibbles[6], s_nibbles[7], s_out);
-    fprintf(out, "  P(S) = f    = %08X\n", p_out);
+    if (out) {
+        fprintf(out, "  E(R)        = %012llX\n", (unsigned long long)er);
+        fprintf(out, "  E(R) XOR K  = %012llX\n", (unsigned long long)xored);
+        fprintf(out, "  S1..S8      = [%X %X %X %X %X %X %X %X] -> %08X\n",
+                s_nibbles[0], s_nibbles[1], s_nibbles[2], s_nibbles[3],
+                s_nibbles[4], s_nibbles[5], s_nibbles[6], s_nibbles[7], s_out);
+        fprintf(out, "  P(S) = f    = %08X\n", p_out);
+    }
     return p_out;
 }
 
@@ -199,4 +206,131 @@ uint64_t des_encrypt_trace(uint64_t plaintext, uint64_t key, FILE *out) {
     fprintf(out, "Ciphertext (Hex): %016llX\n", (unsigned long long)ciphertext);
     fprintf(out, "Cipher b0..b63  : "); print_bits(out, ciphertext, 64, 8); fprintf(out, "\n");
     return ciphertext;
+}
+
+/* =========================================================================
+ * PHAN BO SUNG: GIAI MA (K16..K1) & CHE DO CBC CHO CHUOI CHIEU DAI BAT KY
+ * ========================================================================= */
+
+static uint64_t bytes_to_u64(const uint8_t b[8]) {
+    uint64_t v = 0;
+    for (int i = 0; i < 8; i++) v = (v << 8) | (uint64_t)b[i];
+    return v;
+}
+
+static void u64_to_bytes(uint64_t v, uint8_t b[8]) {
+    for (int i = 7; i >= 0; i--) {
+        b[i] = (uint8_t)(v & 0xFFULL);
+        v >>= 8;
+    }
+}
+
+static uint64_t des_block_crypt(uint64_t block, const uint64_t subkeys[16], int decrypt, FILE *out) {
+    uint64_t ip = permute(block, IP_0, 64, 64);
+    uint32_t L = (uint32_t)(ip >> 32);
+    uint32_t R = (uint32_t)(ip & 0xFFFFFFFFULL);
+
+    if (out) fprintf(out, "  IP(in) = %016llX -> L0 = %08X, R0 = %08X\n", (unsigned long long)ip, L, R);
+
+    for (int r = 0; r < 16; r++) {
+        int k_idx = decrypt ? (15 - r) : r;
+        uint32_t prev_L = L;
+        uint32_t prev_R = R;
+        if (out) fprintf(out, "\n  [Vong %2d] K%d = %012llX\n", r + 1, k_idx + 1, (unsigned long long)subkeys[k_idx]);
+        uint32_t f_val = feistel_f(prev_R, subkeys[k_idx], out);
+        L = prev_R;
+        R = prev_L ^ f_val;
+        if (out) fprintf(out, "    Trang thai  : L%-2d = %08X | R%-2d = %08X\n", r + 1, L, r + 1, R);
+    }
+
+    uint64_t pre_fp = ((uint64_t)R << 32) | (uint64_t)L;
+    return permute(pre_fp, FP_0, 64, 64);
+}
+
+size_t des_cbc_encrypt(const uint8_t *plaintext, size_t pt_len,
+                       uint64_t key, uint64_t iv,
+                       uint8_t *ciphertext, FILE *out) {
+    size_t full_blocks = pt_len / 8;
+    size_t rem = pt_len % 8;
+    uint8_t pad_len = (uint8_t)(8 - rem);
+    size_t num_blocks = full_blocks + 1;
+
+    uint64_t subkeys[16];
+    if (out) {
+        fprintf(out, "=== DES-CBC ENCRYPT (%zu bytes -> %zu khoi, dem PKCS#7 +%u bytes) ===\n",
+                pt_len, num_blocks, (unsigned int)pad_len);
+        fprintf(out, "Key (64-bit) : %016llX\n", (unsigned long long)key);
+        fprintf(out, "IV  (64-bit) : %016llX\n\n", (unsigned long long)iv);
+    }
+    des_key_schedule(key, subkeys, out);
+
+    uint64_t prev = iv;
+    for (size_t b = 0; b < num_blocks; b++) {
+        uint64_t p_blk;
+        if (b < full_blocks) {
+            p_blk = bytes_to_u64(plaintext + b * 8);
+        } else {
+            uint8_t last[8];
+            for (size_t i = 0; i < rem; i++) last[i] = plaintext[b * 8 + i];
+            for (size_t i = rem; i < 8; i++) last[i] = pad_len;
+            p_blk = bytes_to_u64(last);
+        }
+
+        uint64_t xored = p_blk ^ prev;
+        if (out) {
+            fprintf(out, "\n--- [ENCRYPT - KHOI %zu/%zu] ---\n", b + 1, num_blocks);
+            fprintf(out, "  P[%zu] = %016llX XOR Vec = %016llX -> In = %016llX\n",
+                    b + 1, (unsigned long long)p_blk, (unsigned long long)prev, (unsigned long long)xored);
+        }
+
+        uint64_t c_blk = des_block_crypt(xored, subkeys, 0, out);
+        u64_to_bytes(c_blk, ciphertext + b * 8);
+        prev = c_blk;
+        if (out) fprintf(out, "  => Ciphertext C[%zu] = %016llX\n", b + 1, (unsigned long long)c_blk);
+    }
+    return num_blocks * 8;
+}
+
+size_t des_cbc_decrypt(const uint8_t *ciphertext, size_t ct_len,
+                       uint64_t key, uint64_t iv,
+                       uint8_t *plaintext, FILE *out) {
+    if (ct_len == 0 || (ct_len % 8) != 0) return 0;
+    size_t num_blocks = ct_len / 8;
+
+    uint64_t subkeys[16];
+    des_key_schedule(key, subkeys, NULL);
+
+    if (out) {
+        fprintf(out, "\n=== DES-CBC DECRYPT (%zu khoi, khoa dao K16..K1) ===\n", num_blocks);
+        fprintf(out, "Key (64-bit) : %016llX\n", (unsigned long long)key);
+        fprintf(out, "IV  (64-bit) : %016llX\n", (unsigned long long)iv);
+    }
+
+    uint64_t prev = iv;
+    for (size_t b = 0; b < num_blocks; b++) {
+        uint64_t c_blk = bytes_to_u64(ciphertext + b * 8);
+        if (out) {
+            fprintf(out, "\n--- [DECRYPT - KHOI %zu/%zu] ---\n", b + 1, num_blocks);
+            fprintf(out, "  Ciphertext C[%zu] = %016llX\n", b + 1, (unsigned long long)c_blk);
+        }
+
+        uint64_t dec = des_block_crypt(c_blk, subkeys, 1, out);
+        uint64_t p_blk = dec ^ prev;
+        u64_to_bytes(p_blk, plaintext + b * 8);
+        if (out) {
+            fprintf(out, "  => D(C[%zu]) XOR Vec(%016llX) = %016llX\n",
+                    b + 1, (unsigned long long)prev, (unsigned long long)p_blk);
+        }
+        prev = c_blk;
+    }
+
+    uint8_t pad_val = plaintext[ct_len - 1];
+    if (pad_val == 0 || pad_val > 8) return 0;
+    for (size_t i = 0; i < pad_val; i++) {
+        if (plaintext[ct_len - 1 - i] != pad_val) return 0;
+    }
+
+    size_t orig_len = ct_len - pad_val;
+    plaintext[orig_len] = '\0';
+    return orig_len;
 }
