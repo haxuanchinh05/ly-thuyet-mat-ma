@@ -1,0 +1,734 @@
+VAN BAN GOC (17 bytes): "xuanchinh20233288"
+
+=== DES-CBC ENCRYPT (17 bytes -> 3 khoi, dem PKCS#7 +7 bytes) ===
+Key (64-bit) : 0F1571C947D9E859
+IV  (64-bit) : 0123456789ABCDEF
+
+[PC-1] Loai bo 8 bit parity (b7, b15, b23, b31, b39, b47, b55, b63)
+  C0 = 68FC44A (0110100 0111111 0001000 1001010)
+  D0 = 1113E96 (0001000 1000100 1111101 0010110)
+
+  Vong  1 (dich 1): C1 =D1F8894 | D1 =2227D2C | K1 =7833C320DA70
+  Vong  2 (dich 1): C2 =A3F1129 | D2 =444FA58 | K2 =2B1A74CA48D8
+  Vong  3 (dich 2): C3 =8FC44A6 | D3 =113E961 | K3 =8C78D881D31D
+  Vong  4 (dich 2): C4 =3F1129A | D4 =44FA584 | K4 =1667789316A0
+  Vong  5 (dich 2): C5 =FC44A68 | D5 =13E9611 | K5 =CE5D01D80B25
+  Vong  6 (dich 2): C6 =F1129A3 | D6 =4FA5844 | K6 =4BAB4D126A9C
+  Vong  7 (dich 2): C7 =C44A68F | D7 =3E96111 | K7 =09F48B713191
+  Vong  8 (dich 2): C8 =1129A3F | D8 =FA58444 | K8 =710DEAA3202B
+  Vong  9 (dich 1): C9 =225347E | D9 =F4B0889 | K9 =129AB83347C3
+  Vong 10 (dich 2): C10=894D1F8 | D10=D2C2227 | K10=9C38661E8103
+  Vong 11 (dich 2): C11=25347E2 | D11=4B0889F | K11=A26E4CC66544
+  Vong 12 (dich 2): C12=94D1F88 | D12=2C2227D | K12=48772468A3C8
+  Vong 13 (dich 2): C13=5347E22 | D13=B0889F4 | K13=C09D79F0D40B
+  Vong 14 (dich 2): C14=4D1F889 | D14=C2227D2 | K14=C5E2634E162A
+  Vong 15 (dich 2): C15=347E225 | D15=0889F4B | K15=A3DF829C7968
+  Vong 16 (dich 1): C16=68FC44A | D16=1113E96 | K16=A6120B4D4C25
+
+--- [ENCRYPT - KHOI 1/3] ---
+  P[1] = 7875616E6368696E XOR Vec = 0123456789ABCDEF -> In = 79562409EAC3A481
+  IP(in) = 330346A9F0551932 -> L0 = 330346A9, R0 = F0551932
+
+  [Vong  1] K1 = 7833C320DA70
+  E(R)        = 7A02AA8F29A5
+  E(R) XOR K  = 023169AFF3D5
+  S1..S8      = [E 8 0 A E D A 6] -> E80AEDA6
+  P(S) = f    = 11CEA6E9
+    Trang thai  : L1  = F0551932 | R1  = 22CDE040
+
+  [Vong  2] K2 = 2B1A74CA48D8
+  E(R)        = 10565BF00200
+  E(R) XOR K  = 3B4C2F3A4AD8
+  S1..S8      = [8 C B 8 6 F 4 5] -> 8CB86F45
+  P(S) = f    = 14BC29FC
+    Trang thai  : L2  = 22CDE040 | R2  = E4E930CE
+
+  [Vong  3] K3 = 8C78D881D31D
+  E(R)        = 7097529A165D
+  E(R) XOR K  = FCEF8A1BC540
+  S1..S8      = [D 4 7 6 1 B 5 D] -> D4761B5D
+  P(S) = f    = 3EF1B836
+    Trang thai  : L3  = E4E930CE | R3  = 1C3C5876
+
+  [Vong  4] K4 = 1667789316A0
+  E(R)        = 0F81F82F03AC
+  E(R) XOR K  = 19E680BC150C
+  S1..S8      = [1 A 4 7 D A 9 B] -> 1A47DA9B
+  P(S) = f    = FB6F1803
+    Trang thai  : L4  = 1C3C5876 | R4  = 1F8628CD
+
+  [Vong  5] K5 = CE5D01D80B25
+  E(R)        = 8FFC0C15165A
+  E(R) XOR K  = 41A10DCD1D7F
+  S1..S8      = [3 0 9 0 F 6 0 B] -> 3090F60B
+  P(S) = f    = 2D260B8A
+    Trang thai  : L5  = 1F8628CD | R5  = 311A53FC
+
+  [Vong  6] K6 = 4BAB4D126A9C
+  E(R)        = 1A28F42A7FF8
+  E(R) XOR K  = 5183B9381564
+  S1..S8      = [6 C 5 C 6 A 5 4] -> 6C5C6A54
+  P(S) = f    = 163D92F0
+    Trang thai  : L6  = 311A53FC | R6  = 09BBBA3D
+
+  [Vong  7] K7 = 09F48B713191
+  E(R)        = 853DF7DF41FA
+  E(R) XOR K  = 8CC97CAE706B
+  S1..S8      = [C 3 D 8 E C D A] -> C3D8ECDA
+  P(S) = f    = 5F97C1C9
+    Trang thai  : L7  = 09BBBA3D | R7  = 6E8D9235
+
+  [Vong  8] K8 = 710DEAA3202B
+  E(R)        = B5D45BCA41AA
+  E(R) XOR K  = C4D9B1696181
+  S1..S8      = [5 8 9 9 0 4 E 1] -> 589904E1
+  P(S) = f    = 84188D4B
+    Trang thai  : L8  = 6E8D9235 | R8  = 8DA33776
+
+  [Vong  9] K9 = 129AB83347C3
+  E(R)        = 45BD069AEBAD
+  E(R) XOR K  = 5727BEA9AC6E
+  S1..S8      = [C 8 8 4 D 7 9 2] -> C884D792
+  P(S) = f    = 23AEB109
+    Trang thai  : L9  = 8DA33776 | R9  = 4D23233C
+
+  [Vong 10] K10 = 9C38661E8103
+  E(R)        = 25A9069069F8
+  E(R) XOR K  = B991608EE8FB
+  S1..S8      = [B 6 0 A 8 3 B 5] -> B60A83B5
+  P(S) = f    = 43E02E73
+    Trang thai  : L10 = 4D23233C | R10 = CE431905
+
+  [Vong 11] K11 = A26E4CC66544
+  E(R)        = E5C2068F280B
+  E(R) XOR K  = 47AC4A494D4F
+  S1..S8      = [A 3 4 6 5 3 0 4] -> A3465304
+  P(S) = f    = 60E57220
+    Trang thai  : L11 = CE431905 | R11 = 2DC6511C
+
+  [Vong 12] K12 = 48772468A3C8
+  E(R)        = 15BE0C2A28F8
+  E(R) XOR K  = 5DC928428B30
+  S1..S8      = [B 5 4 C 8 2 7 0] -> B54C8270
+  P(S) = f    = 03B15652
+    Trang thai  : L12 = 2DC6511C | R12 = CDF24F57
+
+  [Vong 13] K13 = C09D79F0D40B
+  E(R)        = E5BFA425EAAF
+  E(R) XOR K  = 2522DDD53EA4
+  S1..S8      = [E 7 4 E 0 1 5 4] -> E74E0154
+  P(S) = f    = 42D1F270
+    Trang thai  : L13 = CDF24F57 | R13 = 6F17A36C
+
+  [Vong 14] K14 = C5E2634E162A
+  E(R)        = 35E8AFD06B58
+  E(R) XOR K  = F00ACC9E7D72
+  S1..S8      = [5 F 9 9 7 C 0 6] -> 5F997C06
+  P(S) = f    = F40EC1FA
+    Trang thai  : L14 = 6F17A36C | R14 = 39FC8EAD
+
+  [Vong 15] K15 = A3DF829C7968
+  E(R)        = 9F3FF945D55A
+  E(R) XOR K  = 3CE07BD9AC32
+  S1..S8      = [1 4 D 7 5 7 A 6] -> 14D757A6
+  P(S) = f    = A467353B
+    Trang thai  : L15 = 39FC8EAD | R15 = CB709657
+
+  [Vong 16] K16 = A6120B4D4C25
+  E(R)        = E56BA14AC2AF
+  E(R) XOR K  = 4379AA078E8A
+  S1..S8      = [3 C 9 B E 1 5 F] -> 3C9BE15F
+  P(S) = f    = 8F5E2BF2
+    Trang thai  : L16 = CB709657 | R16 = B6A2A55F
+  => Ciphertext C[1] = 87DB4F816B74A3DC
+
+--- [ENCRYPT - KHOI 2/3] ---
+  P[2] = 6832303233333238 XOR Vec = 87DB4F816B74A3DC -> In = EFE97FB3584791E4
+  IP(in) = B75CA56FCB8F172D -> L0 = B75CA56F, R0 = CB8F172D
+
+  [Vong  1] K1 = 7833C320DA70
+  E(R)        = E57C5E8AE95B
+  E(R) XOR K  = 9D4F9DAA332B
+  S1..S8      = [2 2 7 E D 3 8 A] -> 227ED38A
+  P(S) = f    = 6D673245
+    Trang thai  : L1  = CB8F172D | R1  = DA3B972A
+
+  [Vong  2] K2 = 2B1A74CA48D8
+  E(R)        = 6F41F7CAE955
+  E(R) XOR K  = 445B8300A18D
+  S1..S8      = [A 4 0 8 2 2 E 7] -> A40822E7
+  P(S) = f    = 00B20EF1
+    Trang thai  : L2  = DA3B972A | R2  = CB3D19DC
+
+  [Vong  3] K3 = 8C78D881D31D
+  E(R)        = 6569FA8F3EF9
+  E(R) XOR K  = E911220EEDE4
+  S1..S8      = [A C 9 6 B 3 F 4] -> AC96B3F4
+  P(S) = f    = 27F837B1
+    Trang thai  : L3  = CB3D19DC | R3  = FDC3A09B
+
+  [Vong  4] K4 = 1667789316A0
+  E(R)        = FFBE07D014F7
+  E(R) XOR K  = E9D97F430257
+  S1..S8      = [A B D E 8 7 4 B] -> ABDE874B
+  P(S) = f    = 4DFB7B48
+    Trang thai  : L4  = FDC3A09B | R4  = 86C66294
+
+  [Vong  5] K5 = CE5D01D80B25
+  E(R)        = 40D60C3054A9
+  E(R) XOR K  = 8E8B0DE85F8C
+  S1..S8      = [C A 3 0 3 4 2 B] -> CA30342B
+  P(S) = f    = 6C8A8C8C
+    Trang thai  : L5  = 86C66294 | R5  = 91492C17
+
+  [Vong  6] K6 = 4BAB4D126A9C
+  E(R)        = CA2A529580AF
+  E(R) XOR K  = 81811F87EA33
+  S1..S8      = [4 C 9 9 B 6 C C] -> 4C99B6CC
+  P(S) = f    = AD3881F9
+    Trang thai  : L6  = 91492C17 | R6  = 2BFEE36D
+
+  [Vong  7] K7 = 09F48B713191
+  E(R)        = 957FFD706B5A
+  E(R) XOR K  = 9C8B76015ACB
+  S1..S8      = [2 6 8 E 2 D 4 3] -> 268E2D43
+  P(S) = f    = 50523BD8
+    Trang thai  : L7  = 2BFEE36D | R7  = C11B17CF
+
+  [Vong  8] K8 = 710DEAA3202B
+  E(R)        = E028F68AFE5F
+  E(R) XOR K  = 91251C29DE74
+  S1..S8      = [E 7 C 4 A 3 E A] -> E7C4A3EA
+  P(S) = f    = 49B3F791
+    Trang thai  : L8  = C11B17CF | R8  = 624D14FC
+
+  [Vong  9] K9 = 129AB83347C3
+  E(R)        = 30425A8A97F8
+  E(R) XOR K  = 22D8E2B9D03B
+  S1..S8      = [2 4 A 6 8 3 4 5] -> 24A68345
+  P(S) = f    = 01703B34
+    Trang thai  : L9  = 624D14FC | R9  = C06B2CFB
+
+  [Vong 10] K10 = 9C38661E8103
+  E(R)        = E003569597F7
+  E(R) XOR K  = 7C3B308B16F4
+  S1..S8      = [8 D 3 F 2 B F A] -> 8D3F2BFA
+  P(S) = f    = 9EFA74D5
+    Trang thai  : L10 = C06B2CFB | R10 = FCB76029
+
+  [Vong 11] K11 = A26E4CC66544
+  E(R)        = FF95AEB00153
+  E(R) XOR K  = 5DFBE2766417
+  S1..S8      = [B 5 7 6 8 5 3 B] -> B576853B
+  P(S) = f    = 0FC37E1E
+    Trang thai  : L11 = FCB76029 | R11 = CFA852E5
+
+  [Vong 12] K12 = 48772468A3C8
+  E(R)        = E5FD502A570B
+  E(R) XOR K  = AD8A7442F4C3
+  S1..S8      = [9 C 6 3 8 A 3 F] -> 9C638A3F
+  P(S) = f    = 9BEB0C36
+    Trang thai  : L12 = CFA852E5 | R12 = 675C6C1F
+
+  [Vong 13] K13 = C09D79F0D40B
+  E(R)        = B0EAF83580FE
+  E(R) XOR K  = 707781C554F5
+  S1..S8      = [0 7 8 D 6 D 3 9] -> 078D6D39
+  P(S) = f    = DA047DD8
+    Trang thai  : L13 = 675C6C1F | R13 = 15AC2F3D
+
+  [Vong 14] K14 = C5E2634E162A
+  E(R)        = 8ABD5815E9FA
+  E(R) XOR K  = 4F5F3B5BFFD0
+  S1..S8      = [6 7 E 7 F D C A] -> 67E7FDCA
+  P(S) = f    = F957F39D
+    Trang thai  : L14 = 15AC2F3D | R14 = 9E0B9F82
+
+  [Vong 15] K15 = A3DF829C7968
+  E(R)        = 4FC057CFFC05
+  E(R) XOR K  = EC1FD553856D
+  S1..S8      = [0 3 C 2 3 1 5 8] -> 03C23158
+  P(S) = f    = 6A516180
+    Trang thai  : L15 = 9E0B9F82 | R15 = 7FFD4EBD
+
+  [Vong 16] K16 = A6120B4D4C25
+  E(R)        = BFFFFAA5D5FA
+  E(R) XOR K  = 19EDF1E899DF
+  S1..S8      = [1 A 3 9 3 7 8 2] -> 1A393782
+  P(S) = f    = E42A20CF
+    Trang thai  : L16 = 7FFD4EBD | R16 = 7A21BF4D
+  => Ciphertext C[2] = B7CCAFEFE6F6E926
+
+--- [ENCRYPT - KHOI 3/3] ---
+  P[3] = 3807070707070707 XOR Vec = B7CCAFEFE6F6E926 -> In = 8FCBA8E8E1F1EE21
+  IP(in) = 7A2041B37FFC4F43 -> L0 = 7A2041B3, R0 = 7FFC4F43
+
+  [Vong  1] K1 = 7833C320DA70
+  E(R)        = BFFFF825EA06
+  E(R) XOR K  = C7CC3B053076
+  S1..S8      = [5 2 B 7 E 1 D D] -> 52B7E1DD
+  P(S) = f    = CF54B9A7
+    Trang thai  : L1  = 7FFC4F43 | R1  = B574F814
+
+  [Vong  2] K2 = 2B1A74CA48D8
+  E(R)        = 5AABA97F00A9
+  E(R) XOR K  = 71B1DDB54871
+  S1..S8      = [0 9 9 E 2 3 6 F] -> 099E236F
+  P(S) = f    = 0C7A7DE0
+    Trang thai  : L2  = B574F814 | R2  = 738632A3
+
+  [Vong  3] K3 = 8C78D881D31D
+  E(R)        = BA7C0C1A5506
+  E(R) XOR K  = 3604D49B861B
+  S1..S8      = [D 0 8 8 B 1 5 E] -> D088B15E
+  P(S) = f    = 2B92A1E2
+    Trang thai  : L3  = 738632A3 | R3  = 9EE659F6
+
+  [Vong  4] K4 = 1667789316A0
+  E(R)        = 4FD70C2F3FAD
+  E(R) XOR K  = 59B074BC290D
+  S1..S8      = [C 9 D 3 D 1 B 7] -> C9D3D1B7
+  P(S) = f    = A7CFED21
+    Trang thai  : L4  = 9EE659F6 | R4  = D449DF82
+
+  [Vong  5] K5 = CE5D01D80B25
+  E(R)        = 6A8253EFFC05
+  E(R) XOR K  = A4DF5237F720
+  S1..S8      = [4 8 2 2 D D 6 7] -> 4822DD67
+  P(S) = f    = 315EAC2C
+    Trang thai  : L5  = D449DF82 | R5  = AFB8F5DA
+
+  [Vong  6] K6 = 4BAB4D126A9C
+  E(R)        = 55FDF17ABEF5
+  E(R) XOR K  = 1E56BC68D469
+  S1..S8      = [4 A 4 8 0 9 E 4] -> 4A4809E4
+  P(S) = f    = 5019A461
+    Trang thai  : L6  = AFB8F5DA | R6  = 84507BE3
+
+  [Vong  7] K7 = 09F48B713191
+  E(R)        = C082A03F7F07
+  E(R) XOR K  = C9762B4E4E96
+  S1..S8      = [C A B 1 0 F 5 E] -> CAB10F5E
+  P(S) = f    = DEBAA12C
+    Trang thai  : L7  = 84507BE3 | R7  = 710254F6
+
+  [Vong  8] K8 = 710DEAA3202B
+  E(R)        = 3A28042A97AC
+  E(R) XOR K  = 4B25EE89B787
+  S1..S8      = [A 8 E D 2 B 1 8] -> A8ED2B18
+  P(S) = f    = 9AA933C4
+    Trang thai  : L8  = 710254F6 | R8  = 1EF94827
+
+  [Vong  9] K9 = 129AB83347C3
+  E(R)        = 8FD7F2A5010E
+  E(R) XOR K  = 9D4D4A9646CD
+  S1..S8      = [2 2 E 6 C F F 7] -> 22E6CFF7
+  P(S) = f    = 53773F2D
+    Trang thai  : L9  = 1EF94827 | R9  = 22756BDB
+
+  [Vong 10] K10 = 9C38661E8103
+  E(R)        = 9043AAB57EF6
+  E(R) XOR K  = 0C7BCCABFFF5
+  S1..S8      = [F 7 7 9 D D C 9] -> F779DDC9
+  P(S) = f    = FD95EA5F
+    Trang thai  : L10 = 22756BDB | R10 = E36CA278
+
+  [Vong 11] K11 = A26E4CC66544
+  E(R)        = 706B595043F1
+  E(R) XOR K  = D205159626B5
+  S1..S8      = [9 0 C 2 C E A 9] -> 90C2CEA9
+  P(S) = f    = 19E50D0B
+    Trang thai  : L11 = E36CA278 | R11 = 3B9066D0
+
+  [Vong 12] K12 = 48772468A3C8
+  E(R)        = 1F7CA030D6A0
+  E(R) XOR K  = 570B84587568
+  S1..S8      = [C 5 0 E F 2 5 9] -> C50EF259
+  P(S) = f    = 2BF4D8D0
+    Trang thai  : L12 = 3B9066D0 | R12 = C8987AA8
+
+  [Vong 13] K13 = C09D79F0D40B
+  E(R)        = 6514F03F5551
+  E(R) XOR K  = A58989CF815A
+  S1..S8      = [4 C 9 6 F 1 B 0] -> 4C96F1B0
+  P(S) = f    = 274CB591
+    Trang thai  : L13 = C8987AA8 | R13 = 1CDCD341
+
+  [Vong 14] K14 = C5E2634E162A
+  E(R)        = 8F96F96A6A02
+  E(R) XOR K  = 4A749A247C28
+  S1..S8      = [A 1 D C 4 2 A 9] -> A1DC42A9
+  P(S) = f    = 0CA55F41
+    Trang thai  : L14 = 1CDCD341 | R14 = C43D25E9
+
+  [Vong 15] K15 = A3DF829C7968
+  E(R)        = E081FA90BF53
+  E(R) XOR K  = 435E780CC63B
+  S1..S8      = [3 7 B 5 B 6 5 5] -> 37B5B655
+  P(S) = f    = E7305BBE
+    Trang thai  : L15 = C43D25E9 | R15 = FBEC88FF
+
+  [Vong 16] K16 = A6120B4D4C25
+  E(R)        = FF7F594517FF
+  E(R) XOR K  = 596D52085BDA
+  S1..S8      = [C D E 2 C 4 7 0] -> CDE2C470
+  P(S) = f    = 03DDC51C
+    Trang thai  : L16 = FBEC88FF | R16 = C7E0E0F5
+  => Ciphertext C[3] = C3C263AA83B7F7FF
+
+=== DES-CBC DECRYPT (3 khoi, khoa dao K16..K1) ===
+Key (64-bit) : 0F1571C947D9E859
+IV  (64-bit) : 0123456789ABCDEF
+
+--- [DECRYPT - KHOI 1/3] ---
+  Ciphertext C[1] = 87DB4F816B74A3DC
+  IP(in) = B6A2A55FCB709657 -> L0 = B6A2A55F, R0 = CB709657
+
+  [Vong  1] K16 = A6120B4D4C25
+  E(R)        = E56BA14AC2AF
+  E(R) XOR K  = 4379AA078E8A
+  S1..S8      = [3 C 9 B E 1 5 F] -> 3C9BE15F
+  P(S) = f    = 8F5E2BF2
+    Trang thai  : L1  = CB709657 | R1  = 39FC8EAD
+
+  [Vong  2] K15 = A3DF829C7968
+  E(R)        = 9F3FF945D55A
+  E(R) XOR K  = 3CE07BD9AC32
+  S1..S8      = [1 4 D 7 5 7 A 6] -> 14D757A6
+  P(S) = f    = A467353B
+    Trang thai  : L2  = 39FC8EAD | R2  = 6F17A36C
+
+  [Vong  3] K14 = C5E2634E162A
+  E(R)        = 35E8AFD06B58
+  E(R) XOR K  = F00ACC9E7D72
+  S1..S8      = [5 F 9 9 7 C 0 6] -> 5F997C06
+  P(S) = f    = F40EC1FA
+    Trang thai  : L3  = 6F17A36C | R3  = CDF24F57
+
+  [Vong  4] K13 = C09D79F0D40B
+  E(R)        = E5BFA425EAAF
+  E(R) XOR K  = 2522DDD53EA4
+  S1..S8      = [E 7 4 E 0 1 5 4] -> E74E0154
+  P(S) = f    = 42D1F270
+    Trang thai  : L4  = CDF24F57 | R4  = 2DC6511C
+
+  [Vong  5] K12 = 48772468A3C8
+  E(R)        = 15BE0C2A28F8
+  E(R) XOR K  = 5DC928428B30
+  S1..S8      = [B 5 4 C 8 2 7 0] -> B54C8270
+  P(S) = f    = 03B15652
+    Trang thai  : L5  = 2DC6511C | R5  = CE431905
+
+  [Vong  6] K11 = A26E4CC66544
+  E(R)        = E5C2068F280B
+  E(R) XOR K  = 47AC4A494D4F
+  S1..S8      = [A 3 4 6 5 3 0 4] -> A3465304
+  P(S) = f    = 60E57220
+    Trang thai  : L6  = CE431905 | R6  = 4D23233C
+
+  [Vong  7] K10 = 9C38661E8103
+  E(R)        = 25A9069069F8
+  E(R) XOR K  = B991608EE8FB
+  S1..S8      = [B 6 0 A 8 3 B 5] -> B60A83B5
+  P(S) = f    = 43E02E73
+    Trang thai  : L7  = 4D23233C | R7  = 8DA33776
+
+  [Vong  8] K9 = 129AB83347C3
+  E(R)        = 45BD069AEBAD
+  E(R) XOR K  = 5727BEA9AC6E
+  S1..S8      = [C 8 8 4 D 7 9 2] -> C884D792
+  P(S) = f    = 23AEB109
+    Trang thai  : L8  = 8DA33776 | R8  = 6E8D9235
+
+  [Vong  9] K8 = 710DEAA3202B
+  E(R)        = B5D45BCA41AA
+  E(R) XOR K  = C4D9B1696181
+  S1..S8      = [5 8 9 9 0 4 E 1] -> 589904E1
+  P(S) = f    = 84188D4B
+    Trang thai  : L9  = 6E8D9235 | R9  = 09BBBA3D
+
+  [Vong 10] K7 = 09F48B713191
+  E(R)        = 853DF7DF41FA
+  E(R) XOR K  = 8CC97CAE706B
+  S1..S8      = [C 3 D 8 E C D A] -> C3D8ECDA
+  P(S) = f    = 5F97C1C9
+    Trang thai  : L10 = 09BBBA3D | R10 = 311A53FC
+
+  [Vong 11] K6 = 4BAB4D126A9C
+  E(R)        = 1A28F42A7FF8
+  E(R) XOR K  = 5183B9381564
+  S1..S8      = [6 C 5 C 6 A 5 4] -> 6C5C6A54
+  P(S) = f    = 163D92F0
+    Trang thai  : L11 = 311A53FC | R11 = 1F8628CD
+
+  [Vong 12] K5 = CE5D01D80B25
+  E(R)        = 8FFC0C15165A
+  E(R) XOR K  = 41A10DCD1D7F
+  S1..S8      = [3 0 9 0 F 6 0 B] -> 3090F60B
+  P(S) = f    = 2D260B8A
+    Trang thai  : L12 = 1F8628CD | R12 = 1C3C5876
+
+  [Vong 13] K4 = 1667789316A0
+  E(R)        = 0F81F82F03AC
+  E(R) XOR K  = 19E680BC150C
+  S1..S8      = [1 A 4 7 D A 9 B] -> 1A47DA9B
+  P(S) = f    = FB6F1803
+    Trang thai  : L13 = 1C3C5876 | R13 = E4E930CE
+
+  [Vong 14] K3 = 8C78D881D31D
+  E(R)        = 7097529A165D
+  E(R) XOR K  = FCEF8A1BC540
+  S1..S8      = [D 4 7 6 1 B 5 D] -> D4761B5D
+  P(S) = f    = 3EF1B836
+    Trang thai  : L14 = E4E930CE | R14 = 22CDE040
+
+  [Vong 15] K2 = 2B1A74CA48D8
+  E(R)        = 10565BF00200
+  E(R) XOR K  = 3B4C2F3A4AD8
+  S1..S8      = [8 C B 8 6 F 4 5] -> 8CB86F45
+  P(S) = f    = 14BC29FC
+    Trang thai  : L15 = 22CDE040 | R15 = F0551932
+
+  [Vong 16] K1 = 7833C320DA70
+  E(R)        = 7A02AA8F29A5
+  E(R) XOR K  = 023169AFF3D5
+  S1..S8      = [E 8 0 A E D A 6] -> E80AEDA6
+  P(S) = f    = 11CEA6E9
+    Trang thai  : L16 = F0551932 | R16 = 330346A9
+  => D(C[1]) XOR Vec(0123456789ABCDEF) = 7875616E6368696E
+
+--- [DECRYPT - KHOI 2/3] ---
+  Ciphertext C[2] = B7CCAFEFE6F6E926
+  IP(in) = 7A21BF4D7FFD4EBD -> L0 = 7A21BF4D, R0 = 7FFD4EBD
+
+  [Vong  1] K16 = A6120B4D4C25
+  E(R)        = BFFFFAA5D5FA
+  E(R) XOR K  = 19EDF1E899DF
+  S1..S8      = [1 A 3 9 3 7 8 2] -> 1A393782
+  P(S) = f    = E42A20CF
+    Trang thai  : L1  = 7FFD4EBD | R1  = 9E0B9F82
+
+  [Vong  2] K15 = A3DF829C7968
+  E(R)        = 4FC057CFFC05
+  E(R) XOR K  = EC1FD553856D
+  S1..S8      = [0 3 C 2 3 1 5 8] -> 03C23158
+  P(S) = f    = 6A516180
+    Trang thai  : L2  = 9E0B9F82 | R2  = 15AC2F3D
+
+  [Vong  3] K14 = C5E2634E162A
+  E(R)        = 8ABD5815E9FA
+  E(R) XOR K  = 4F5F3B5BFFD0
+  S1..S8      = [6 7 E 7 F D C A] -> 67E7FDCA
+  P(S) = f    = F957F39D
+    Trang thai  : L3  = 15AC2F3D | R3  = 675C6C1F
+
+  [Vong  4] K13 = C09D79F0D40B
+  E(R)        = B0EAF83580FE
+  E(R) XOR K  = 707781C554F5
+  S1..S8      = [0 7 8 D 6 D 3 9] -> 078D6D39
+  P(S) = f    = DA047DD8
+    Trang thai  : L4  = 675C6C1F | R4  = CFA852E5
+
+  [Vong  5] K12 = 48772468A3C8
+  E(R)        = E5FD502A570B
+  E(R) XOR K  = AD8A7442F4C3
+  S1..S8      = [9 C 6 3 8 A 3 F] -> 9C638A3F
+  P(S) = f    = 9BEB0C36
+    Trang thai  : L5  = CFA852E5 | R5  = FCB76029
+
+  [Vong  6] K11 = A26E4CC66544
+  E(R)        = FF95AEB00153
+  E(R) XOR K  = 5DFBE2766417
+  S1..S8      = [B 5 7 6 8 5 3 B] -> B576853B
+  P(S) = f    = 0FC37E1E
+    Trang thai  : L6  = FCB76029 | R6  = C06B2CFB
+
+  [Vong  7] K10 = 9C38661E8103
+  E(R)        = E003569597F7
+  E(R) XOR K  = 7C3B308B16F4
+  S1..S8      = [8 D 3 F 2 B F A] -> 8D3F2BFA
+  P(S) = f    = 9EFA74D5
+    Trang thai  : L7  = C06B2CFB | R7  = 624D14FC
+
+  [Vong  8] K9 = 129AB83347C3
+  E(R)        = 30425A8A97F8
+  E(R) XOR K  = 22D8E2B9D03B
+  S1..S8      = [2 4 A 6 8 3 4 5] -> 24A68345
+  P(S) = f    = 01703B34
+    Trang thai  : L8  = 624D14FC | R8  = C11B17CF
+
+  [Vong  9] K8 = 710DEAA3202B
+  E(R)        = E028F68AFE5F
+  E(R) XOR K  = 91251C29DE74
+  S1..S8      = [E 7 C 4 A 3 E A] -> E7C4A3EA
+  P(S) = f    = 49B3F791
+    Trang thai  : L9  = C11B17CF | R9  = 2BFEE36D
+
+  [Vong 10] K7 = 09F48B713191
+  E(R)        = 957FFD706B5A
+  E(R) XOR K  = 9C8B76015ACB
+  S1..S8      = [2 6 8 E 2 D 4 3] -> 268E2D43
+  P(S) = f    = 50523BD8
+    Trang thai  : L10 = 2BFEE36D | R10 = 91492C17
+
+  [Vong 11] K6 = 4BAB4D126A9C
+  E(R)        = CA2A529580AF
+  E(R) XOR K  = 81811F87EA33
+  S1..S8      = [4 C 9 9 B 6 C C] -> 4C99B6CC
+  P(S) = f    = AD3881F9
+    Trang thai  : L11 = 91492C17 | R11 = 86C66294
+
+  [Vong 12] K5 = CE5D01D80B25
+  E(R)        = 40D60C3054A9
+  E(R) XOR K  = 8E8B0DE85F8C
+  S1..S8      = [C A 3 0 3 4 2 B] -> CA30342B
+  P(S) = f    = 6C8A8C8C
+    Trang thai  : L12 = 86C66294 | R12 = FDC3A09B
+
+  [Vong 13] K4 = 1667789316A0
+  E(R)        = FFBE07D014F7
+  E(R) XOR K  = E9D97F430257
+  S1..S8      = [A B D E 8 7 4 B] -> ABDE874B
+  P(S) = f    = 4DFB7B48
+    Trang thai  : L13 = FDC3A09B | R13 = CB3D19DC
+
+  [Vong 14] K3 = 8C78D881D31D
+  E(R)        = 6569FA8F3EF9
+  E(R) XOR K  = E911220EEDE4
+  S1..S8      = [A C 9 6 B 3 F 4] -> AC96B3F4
+  P(S) = f    = 27F837B1
+    Trang thai  : L14 = CB3D19DC | R14 = DA3B972A
+
+  [Vong 15] K2 = 2B1A74CA48D8
+  E(R)        = 6F41F7CAE955
+  E(R) XOR K  = 445B8300A18D
+  S1..S8      = [A 4 0 8 2 2 E 7] -> A40822E7
+  P(S) = f    = 00B20EF1
+    Trang thai  : L15 = DA3B972A | R15 = CB8F172D
+
+  [Vong 16] K1 = 7833C320DA70
+  E(R)        = E57C5E8AE95B
+  E(R) XOR K  = 9D4F9DAA332B
+  S1..S8      = [2 2 7 E D 3 8 A] -> 227ED38A
+  P(S) = f    = 6D673245
+    Trang thai  : L16 = CB8F172D | R16 = B75CA56F
+  => D(C[2]) XOR Vec(87DB4F816B74A3DC) = 6832303233333238
+
+--- [DECRYPT - KHOI 3/3] ---
+  Ciphertext C[3] = C3C263AA83B7F7FF
+  IP(in) = C7E0E0F5FBEC88FF -> L0 = C7E0E0F5, R0 = FBEC88FF
+
+  [Vong  1] K16 = A6120B4D4C25
+  E(R)        = FF7F594517FF
+  E(R) XOR K  = 596D52085BDA
+  S1..S8      = [C D E 2 C 4 7 0] -> CDE2C470
+  P(S) = f    = 03DDC51C
+    Trang thai  : L1  = FBEC88FF | R1  = C43D25E9
+
+  [Vong  2] K15 = A3DF829C7968
+  E(R)        = E081FA90BF53
+  E(R) XOR K  = 435E780CC63B
+  S1..S8      = [3 7 B 5 B 6 5 5] -> 37B5B655
+  P(S) = f    = E7305BBE
+    Trang thai  : L2  = C43D25E9 | R2  = 1CDCD341
+
+  [Vong  3] K14 = C5E2634E162A
+  E(R)        = 8F96F96A6A02
+  E(R) XOR K  = 4A749A247C28
+  S1..S8      = [A 1 D C 4 2 A 9] -> A1DC42A9
+  P(S) = f    = 0CA55F41
+    Trang thai  : L3  = 1CDCD341 | R3  = C8987AA8
+
+  [Vong  4] K13 = C09D79F0D40B
+  E(R)        = 6514F03F5551
+  E(R) XOR K  = A58989CF815A
+  S1..S8      = [4 C 9 6 F 1 B 0] -> 4C96F1B0
+  P(S) = f    = 274CB591
+    Trang thai  : L4  = C8987AA8 | R4  = 3B9066D0
+
+  [Vong  5] K12 = 48772468A3C8
+  E(R)        = 1F7CA030D6A0
+  E(R) XOR K  = 570B84587568
+  S1..S8      = [C 5 0 E F 2 5 9] -> C50EF259
+  P(S) = f    = 2BF4D8D0
+    Trang thai  : L5  = 3B9066D0 | R5  = E36CA278
+
+  [Vong  6] K11 = A26E4CC66544
+  E(R)        = 706B595043F1
+  E(R) XOR K  = D205159626B5
+  S1..S8      = [9 0 C 2 C E A 9] -> 90C2CEA9
+  P(S) = f    = 19E50D0B
+    Trang thai  : L6  = E36CA278 | R6  = 22756BDB
+
+  [Vong  7] K10 = 9C38661E8103
+  E(R)        = 9043AAB57EF6
+  E(R) XOR K  = 0C7BCCABFFF5
+  S1..S8      = [F 7 7 9 D D C 9] -> F779DDC9
+  P(S) = f    = FD95EA5F
+    Trang thai  : L7  = 22756BDB | R7  = 1EF94827
+
+  [Vong  8] K9 = 129AB83347C3
+  E(R)        = 8FD7F2A5010E
+  E(R) XOR K  = 9D4D4A9646CD
+  S1..S8      = [2 2 E 6 C F F 7] -> 22E6CFF7
+  P(S) = f    = 53773F2D
+    Trang thai  : L8  = 1EF94827 | R8  = 710254F6
+
+  [Vong  9] K8 = 710DEAA3202B
+  E(R)        = 3A28042A97AC
+  E(R) XOR K  = 4B25EE89B787
+  S1..S8      = [A 8 E D 2 B 1 8] -> A8ED2B18
+  P(S) = f    = 9AA933C4
+    Trang thai  : L9  = 710254F6 | R9  = 84507BE3
+
+  [Vong 10] K7 = 09F48B713191
+  E(R)        = C082A03F7F07
+  E(R) XOR K  = C9762B4E4E96
+  S1..S8      = [C A B 1 0 F 5 E] -> CAB10F5E
+  P(S) = f    = DEBAA12C
+    Trang thai  : L10 = 84507BE3 | R10 = AFB8F5DA
+
+  [Vong 11] K6 = 4BAB4D126A9C
+  E(R)        = 55FDF17ABEF5
+  E(R) XOR K  = 1E56BC68D469
+  S1..S8      = [4 A 4 8 0 9 E 4] -> 4A4809E4
+  P(S) = f    = 5019A461
+    Trang thai  : L11 = AFB8F5DA | R11 = D449DF82
+
+  [Vong 12] K5 = CE5D01D80B25
+  E(R)        = 6A8253EFFC05
+  E(R) XOR K  = A4DF5237F720
+  S1..S8      = [4 8 2 2 D D 6 7] -> 4822DD67
+  P(S) = f    = 315EAC2C
+    Trang thai  : L12 = D449DF82 | R12 = 9EE659F6
+
+  [Vong 13] K4 = 1667789316A0
+  E(R)        = 4FD70C2F3FAD
+  E(R) XOR K  = 59B074BC290D
+  S1..S8      = [C 9 D 3 D 1 B 7] -> C9D3D1B7
+  P(S) = f    = A7CFED21
+    Trang thai  : L13 = 9EE659F6 | R13 = 738632A3
+
+  [Vong 14] K3 = 8C78D881D31D
+  E(R)        = BA7C0C1A5506
+  E(R) XOR K  = 3604D49B861B
+  S1..S8      = [D 0 8 8 B 1 5 E] -> D088B15E
+  P(S) = f    = 2B92A1E2
+    Trang thai  : L14 = 738632A3 | R14 = B574F814
+
+  [Vong 15] K2 = 2B1A74CA48D8
+  E(R)        = 5AABA97F00A9
+  E(R) XOR K  = 71B1DDB54871
+  S1..S8      = [0 9 9 E 2 3 6 F] -> 099E236F
+  P(S) = f    = 0C7A7DE0
+    Trang thai  : L15 = B574F814 | R15 = 7FFC4F43
+
+  [Vong 16] K1 = 7833C320DA70
+  E(R)        = BFFFF825EA06
+  E(R) XOR K  = C7CC3B053076
+  S1..S8      = [5 2 B 7 E 1 D D] -> 52B7E1DD
+  P(S) = f    = CF54B9A7
+    Trang thai  : L16 = 7FFC4F43 | R16 = 7A2041B3
+  => D(C[3]) XOR Vec(B7CCAFEFE6F6E926) = 3807070707070707
+
+Ban ro khoi phuc: "xuanchinh20233288"
